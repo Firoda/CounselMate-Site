@@ -192,6 +192,8 @@
                     </div>
                 </a>
             </div>
+
+            <p class="divider-label" id="tap-again-hint">Installed the app? Tap your colleague's link again.</p>
         </section>
     </main>
 
@@ -256,7 +258,7 @@
             var court = parts[5];
             var senderName = parts[6];
             if (version !== '1') return null;
-            if (!bench || !cnr || !caseNo) return null;
+            if (!bench || !cnr) return null;
             if (!/^\d{8}$/.test(yyyymmdd)) return null;
             return {
                 bench: bench,
@@ -311,7 +313,7 @@
         eyebrowEl.textContent = payload.senderName
             ? 'Shared by ' + payload.senderName
             : 'Shared by a colleague';
-        titleEl.textContent = payload.caseNo;
+        titleEl.textContent = payload.caseNo || payload.cnr;
         subtitleEl.textContent = 'Open in CounselMate to add this case to your dashboard and track its live court status.';
 
         benchEl.textContent = formatBench(payload.bench);
