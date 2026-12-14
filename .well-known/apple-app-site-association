@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "2L326Z6ZNY.com.anonymous.counselmate"
+        ],
+        "components": [
+          {
+            "/": "/s/*",
+            "comment": "Matches case share links under /s/"
+          },
+          {
+            "/": "/s",
+            "comment": "Matches /s without trailing slash"
+          }
+        ]
+      }
+    ]
+  }
+}
